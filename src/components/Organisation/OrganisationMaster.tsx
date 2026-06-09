@@ -8,7 +8,7 @@ import CostCenterTable from './CostCenterTable';
 import BusinessUnitTable from './BusinessUnitTable';
 import EmployeeTable from './EmployeeTable';
 import KPICard from '../Dashboard/KPICard';
-import { Building2, Plus, Users, MapPin, Briefcase, ShieldCheck } from 'lucide-react';
+import { Building2, Plus, Users, MapPin, Briefcase, ShieldCheck, Search } from 'lucide-react';
 
 interface OrganisationMasterProps {
   companies: Company[];
@@ -60,42 +60,73 @@ const OrganisationMaster: React.FC<OrganisationMasterProps> = ({
     }
   };
 
+  const getKPIData = () => {
+    switch (activeTab) {
+      case 'Branch': return { label: 'Active Branches', value: branches.length, icon: MapPin };
+      case 'Department': return { label: 'Total Depts', value: departments.length, icon: Briefcase };
+      case 'Employee': return { label: 'Total Staff', value: employees.length, icon: Users };
+      default: return { label: 'Legal Entities', value: companies.length, icon: Building2 };
+    }
+  };
+
+  const kpi = getKPIData();
+
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="h-12 bg-white dark:bg-enterprise-dark border-b border-[#E5E7EB] dark:border-enterprise-border flex items-center justify-between px-6 shrink-0">
-        <div className="flex items-center gap-4">
-          <h1 className="text-sm font-bold uppercase tracking-widest text-[#111827] dark:text-white">Organisation</h1>
-          <div className="h-4 w-px bg-gray-300 dark:bg-enterprise-border"></div>
-          <div className="flex gap-1 overflow-x-auto no-scrollbar max-w-2xl">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => onTabChange(tab)}
-                className={`px-3 py-1 text-[10px] font-bold uppercase tracking-tighter transition-colors whitespace-nowrap ${
-                  activeTab === tab ? 'bg-[#1E3A8A] text-white' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-200'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+    <div className="flex-1 flex flex-col overflow-hidden bg-[#F9FAFB] p-8">
+      <div className="max-w-[1600px] mx-auto w-full flex flex-col h-full space-y-6">
+        {/* Header Section */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-black text-gray-800 tracking-tight">Organisation Master</h1>
+            <p className="text-gray-400 font-medium text-sm">Manage your corporate structure and workforce</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input 
+                type="text" 
+                placeholder={`Search ${activeTab}...`} 
+                className="pl-10 pr-4 py-2 bg-white border border-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 w-64 shadow-sm"
+              />
+            </div>
+            <button 
+              onClick={onAdd}
+              className="px-6 py-2.5 bg-[#4F46E5] text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-100 flex items-center gap-2 hover:bg-indigo-600 transition-colors"
+            >
+              <Plus size={18} /> Add {activeTab}
+            </button>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button onClick={onAdd} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E3A8A] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-blue-900">
-            <Plus size={14} /> Add {activeTab}
-          </button>
+
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-gray-50 overflow-x-auto no-scrollbar shrink-0">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => onTabChange(tab)}
+              className={`px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+                activeTab === tab 
+                  ? 'bg-[#4F46E5] text-white shadow-md shadow-indigo-100' 
+                  : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
-      </div>
 
-      <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
-        <KPICard label="Legal Entities" value={companies.length} trend={0.0} icon={Building2} accent="text-blue-500" />
-        <KPICard label="Global Branches" value={branches.length} trend={0.0} icon={MapPin} accent="text-teal-500" />
-        <KPICard label="Total Employees" value={employees.length} trend={0.0} icon={Users} accent="text-purple-500" />
-        <KPICard label="Hierarchy Health" value="100%" trend={0.0} icon={ShieldCheck} accent="text-green-500" />
-      </div>
+        {/* KPI Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 shrink-0">
+          <KPICard label={kpi.label} value={kpi.value} trend={0.0} icon={kpi.icon} accent="text-blue-500" />
+          <KPICard label="Operational Status" value="Healthy" trend={0.0} icon={ShieldCheck} accent="text-green-500" />
+          <KPICard label="Data Integrity" value="99.8%" trend={0.2} icon={ShieldCheck} accent="text-indigo-500" />
+          <KPICard label="Last Updated" value="Today" trend={0.0} icon={Briefcase} accent="text-purple-500" />
+        </div>
 
-      <div className="px-6 pb-6 flex-1 flex flex-col min-h-0">
-        {renderContent()}
+        {/* Table Container */}
+        <div className="flex-1 bg-white rounded-[32px] shadow-sm border border-gray-50 overflow-hidden flex flex-col">
+          {renderContent()}
+        </div>
       </div>
     </div>
   );

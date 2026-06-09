@@ -1,63 +1,49 @@
 import React from 'react';
-import { ChevronDown, Bell, Globe, Clock, Building2, Settings, Moon, Sun } from 'lucide-react';
+import { Bell, Moon, Sun, VolumeX, Search } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { NavigationModule } from '../../types';
 
 interface HeaderProps {
   onOpenSettings: () => void;
-  activeModule: NavigationModule;
 }
 
-const Header: React.FC<HeaderProps> = ({ onOpenSettings, activeModule }) => {
+const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="h-10 bg-[#111827] text-white flex items-center justify-between px-4 border-b border-gray-800 z-50 shrink-0">
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-2 border-r border-gray-700 pr-6">
-          <Building2 size={16} className="text-blue-400" />
-          <span className="text-xs font-bold tracking-widest uppercase">EAMS Global</span>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Path:</span>
-          <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-medium text-gray-300 uppercase">Enterprise</span>
-            <span className="text-gray-600">/</span>
-            <span className="text-[11px] font-bold text-blue-400 uppercase">{activeModule}</span>
+    <header className="h-16 bg-white flex items-center justify-between px-6 z-50 shrink-0">
+      <div className="flex items-center gap-8">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-white flex items-center justify-center">
+            <img src="https://i.ibb.co/HLfD5wgf/dualite-favicon.png" alt="Logo" className="w-8 h-8" />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-lg font-black tracking-tighter text-[#1e293b] leading-none">iProAT Solutions</span>
           </div>
         </div>
       </div>
 
       <div className="flex items-center gap-6">
-        <div className="flex items-center gap-4 text-gray-400 border-r border-gray-700 pr-6">
-          <div className="flex items-center gap-1.5">
-            <Globe size={14} />
-            <span className="text-[10px] uppercase font-semibold">AED / GST</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Clock size={14} />
-            <span className="text-[10px] uppercase font-semibold">2025-05-20 14:22</span>
+        <div className="flex items-center gap-4 text-gray-500">
+          <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+            <VolumeX size={20} />
+          </button>
+          <button onClick={toggleTheme} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+          <div className="relative">
+            <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <Bell size={20} />
+            </button>
+            <span className="absolute top-1 right-1 w-5 h-5 bg-[#4F46E5] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-white">
+              4
+            </span>
           </div>
         </div>
         
-        <div className="flex items-center gap-4">
-          <button onClick={toggleTheme} className="text-gray-400 hover:text-white transition-colors p-1">
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-          </button>
-          <div className="relative cursor-pointer">
-            <Bell size={16} className="text-gray-400 hover:text-white transition-colors" />
-            <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 border border-[#111827]"></span>
+        <div className="flex items-center gap-3 pl-4 border-l border-gray-100">
+          <div className="w-10 h-10 rounded-full bg-[#4F46E5] flex items-center justify-center text-white font-bold text-sm">
+            JD
           </div>
-          <button onClick={onOpenSettings} className="text-gray-400 hover:text-white transition-colors p-1">
-            <Settings size={16} />
-          </button>
-        </div>
-        
-        <div className="flex items-center gap-2 pl-2 border-l border-gray-700">
-          <div className="w-6 h-6 bg-blue-900 flex items-center justify-center text-[10px] font-bold">JD</div>
-          <span className="text-[11px] font-medium hidden md:block">J. Davenport</span>
-          <ChevronDown size={12} className="text-gray-500" />
         </div>
       </div>
     </header>
